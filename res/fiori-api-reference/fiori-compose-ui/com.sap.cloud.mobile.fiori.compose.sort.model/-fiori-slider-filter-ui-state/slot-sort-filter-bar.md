@@ -1,0 +1,6 @@
+//[fiori-compose-ui](../../../index.md)/[com.sap.cloud.mobile.fiori.compose.sort.model](../index.md)/[FioriSliderFilterUiState](index.md)/[slotSortFilterBar](slot-sort-filter-bar.md)
+
+# slotSortFilterBar
+
+[JVM]\
+open override var [slotSortFilterBar](slot-sort-filter-bar.md): @Composable() -&gt; Unit

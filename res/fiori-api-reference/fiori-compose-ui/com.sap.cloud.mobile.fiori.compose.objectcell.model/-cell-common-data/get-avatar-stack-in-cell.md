@@ -1,0 +1,6 @@
+//[fiori-compose-ui](../../../index.md)/[com.sap.cloud.mobile.fiori.compose.objectcell.model](../index.md)/[CellCommonData](index.md)/[getAvatarStackInCell](get-avatar-stack-in-cell.md)
+
+# getAvatarStackInCell
+
+[JVM]\
+abstract fun [getAvatarStackInCell](get-avatar-stack-in-cell.md)(): [FioriAvatarConstruct](../../com.sap.cloud.mobile.fiori.compose.avatar.model/-fiori-avatar-construct/index.md)?

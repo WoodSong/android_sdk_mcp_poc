@@ -1,0 +1,15 @@
+//[fiori-compose-ui](../../index.md)/[com.sap.cloud.mobile.fiori.compose.kpi.model](index.md)
+
+# Package-level declarations
+
+## Types
+
+| Name | Summary |
+|---|---|
+| [FioriNumericKpiAlignment](-fiori-numeric-kpi-alignment/index.md) | [JVM]<br>enum [FioriNumericKpiAlignment](-fiori-numeric-kpi-alignment/index.md) : Enum&lt;[FioriNumericKpiAlignment](-fiori-numeric-kpi-alignment/index.md)&gt; |
+| [FioriNumericKpiData](-fiori-numeric-kpi-data/index.md) | [JVM]<br>data class [FioriNumericKpiData](-fiori-numeric-kpi-data/index.md)(val value: String, val size: [FioriNumericKpiSize](-fiori-numeric-kpi-size/index.md) = FioriNumericKpiSize.SMALL, val valueBeforePrefix: String? = null, val prefix: String? = null, val suffix: String? = null, val color: [FioriSemanticColors](../com.sap.cloud.mobile.fiori.compose.common/-fiori-semantic-colors/index.md)? = null, val trend: [FioriNumericKpiTrend](-fiori-numeric-kpi-trend/index.md)? = null, val icon: [FioriIcon](../com.sap.cloud.mobile.fiori.compose.common/-fiori-icon/index.md)? = null, val label: [FioriNumericKpiLabel](-fiori-numeric-kpi-label/index.md)? = null, val useIntrinsicSize: Boolean = true)<br>Data class that supplies the FioriNumericKpi with content and layout information to be displayed. |
+| [FioriNumericKpiLabel](-fiori-numeric-kpi-label/index.md) | [JVM]<br>data class [FioriNumericKpiLabel](-fiori-numeric-kpi-label/index.md)(val text: String, val color: [FioriSemanticColors](../com.sap.cloud.mobile.fiori.compose.common/-fiori-semantic-colors/index.md)? = null, val alignment: [FioriNumericKpiAlignment](-fiori-numeric-kpi-alignment/index.md) = FioriNumericKpiAlignment.END, val maxLines: Int = 2)<br>Data class that supplies the Label row with content and layout information to be displayed. |
+| [FioriNumericKpiSize](-fiori-numeric-kpi-size/index.md) | [JVM]<br>enum [FioriNumericKpiSize](-fiori-numeric-kpi-size/index.md) : Enum&lt;[FioriNumericKpiSize](-fiori-numeric-kpi-size/index.md)&gt; |
+| [FioriNumericKpiTrend](-fiori-numeric-kpi-trend/index.md) | [JVM]<br>data class [FioriNumericKpiTrend](-fiori-numeric-kpi-trend/index.md)(val type: [FioriNumericKpiTrendType](-fiori-numeric-kpi-trend-type/index.md) = FioriNumericKpiTrendType.UP, val color: [FioriSemanticColors](../com.sap.cloud.mobile.fiori.compose.common/-fiori-semantic-colors/index.md) = FioriSemanticColors.NEUTRAL, val contentDescription: String? = &quot;&quot;)<br>Data class that supplies the Trend icon with information on type, color and content description. |
+| [FioriNumericKpiTrendType](-fiori-numeric-kpi-trend-type/index.md) | [JVM]<br>enum [FioriNumericKpiTrendType](-fiori-numeric-kpi-trend-type/index.md) : Enum&lt;[FioriNumericKpiTrendType](-fiori-numeric-kpi-trend-type/index.md)&gt; |
+| [FioriProgressViewKpiSize](-fiori-progress-view-kpi-size/index.md) | [JVM]<br>enum [FioriProgressViewKpiSize](-fiori-progress-view-kpi-size/index.md) : Enum&lt;[FioriProgressViewKpiSize](-fiori-progress-view-kpi-size/index.md)&gt; <br>Represents the Fiori Progress View KPI size: LARGE, SMALL. |

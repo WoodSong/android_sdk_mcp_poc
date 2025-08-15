@@ -1,0 +1,14 @@
+//[fiori-compose-ui](../../../index.md)/[com.sap.cloud.mobile.fiori.compose.objectcell.model](../index.md)/[AttributeIcons](index.md)/[iconsList](icons-list.md)
+
+# iconsList
+
+[JVM]\
+val [iconsList](icons-list.md): List&lt;[FioriIcon](../../com.sap.cloud.mobile.fiori.compose.common/-fiori-icon/index.md)&gt;?
+
+#### Parameters
+
+JVM
+
+| | |
+|---|---|
+| iconsList | a list of [FioriIcon](../../com.sap.cloud.mobile.fiori.compose.common/-fiori-icon/index.md) objects that represent the attributes, default is an empty list. |

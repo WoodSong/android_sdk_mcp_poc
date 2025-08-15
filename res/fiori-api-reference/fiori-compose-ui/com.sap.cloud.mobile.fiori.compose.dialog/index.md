@@ -1,0 +1,26 @@
+//[fiori-compose-ui](../../index.md)/[com.sap.cloud.mobile.fiori.compose.dialog](index.md)
+
+# Package-level declarations
+
+## Types
+
+| Name | Summary |
+|---|---|
+| [FioriAlertDialogColors](-fiori-alert-dialog-colors/index.md) | [JVM]<br>interface [FioriAlertDialogColors](-fiori-alert-dialog-colors/index.md)<br>Represents the colors used by FioriAlertDialog See [FioriAlertDialogDefaults.colors](-fiori-alert-dialog-defaults/colors.md) for the default implementation that follows Material specifications. |
+| [FioriAlertDialogDefaults](-fiori-alert-dialog-defaults/index.md) | [JVM]<br>object [FioriAlertDialogDefaults](-fiori-alert-dialog-defaults/index.md)<br>Object to hold defaults used by FioriAlertDialog |
+| [FioriAlertDialogStyles](-fiori-alert-dialog-styles/index.md) | [JVM]<br>@Stable<br>interface [FioriAlertDialogStyles](-fiori-alert-dialog-styles/index.md)<br>Represents the styles used by a FioriAlertDialog See [FioriAlertDialogDefaults.styles](-fiori-alert-dialog-defaults/styles.md) for the default implementation that follows Material specifications. |
+| [FioriAlertDialogTestTags](-fiori-alert-dialog-test-tags/index.md) | [JVM]<br>class [FioriAlertDialogTestTags](-fiori-alert-dialog-test-tags/index.md) : [FioriBaseTestTags](../com.sap.cloud.mobile.fiori.compose.common/-fiori-base-test-tags/index.md)<br>The concrete class of [FioriAlertDialogTestTags](-fiori-alert-dialog-test-tags/index.md) to represents the test tags for a Fiori Alert Dialog component. |
+| [FioriAlertDialogTestTagsManager](-fiori-alert-dialog-test-tags-manager/index.md) | [JVM]<br>class [FioriAlertDialogTestTagsManager](-fiori-alert-dialog-test-tags-manager/index.md)(val tags: [FioriAlertDialogTestTags](-fiori-alert-dialog-test-tags/index.md) = FioriAlertDialogTestTags.Builder().build())<br>Manages the test tags for the Fiori Alert Dialog component. |
+| [FioriAlertDialogTextStyles](-fiori-alert-dialog-text-styles/index.md) | [JVM]<br>interface [FioriAlertDialogTextStyles](-fiori-alert-dialog-text-styles/index.md)<br>Represents the text style used by FioriAlertDialog See [FioriAlertDialogDefaults.textStyles](-fiori-alert-dialog-defaults/text-styles.md) for the default implementation that follows Material specifications. |
+
+## Functions
+
+| Name | Summary |
+|---|---|
+| [FioriAlertDialog](-fiori-alert-dialog.md) | [JVM]<br>@Composable<br>fun [FioriAlertDialog](-fiori-alert-dialog.md)(modifier: Modifier = Modifier, title: String? = null, text: @Composable() -&gt; Unit? = null, confirmButtonText: String? = null, dismissButtonText: String? = null, onConfirmButtonClick: () -&gt; Unit = {}, onDismissButtonClick: () -&gt; Unit = {}, onDismissRequest: () -&gt; Unit = {}, colors: [FioriAlertDialogColors](-fiori-alert-dialog-colors/index.md) = FioriAlertDialogDefaults.colors(), textStyles: [FioriAlertDialogTextStyles](-fiori-alert-dialog-text-styles/index.md) = FioriAlertDialogDefaults.textStyles(), styles: [FioriAlertDialogStyles](-fiori-alert-dialog-styles/index.md) = FioriAlertDialogDefaults.styles(), icon: @Composable() -&gt; Unit? = null, shape: Shape = MaterialTheme.shapes.medium, containerColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorS1, titleContentColor: Color = colors.titleColor().value, textContentColor: Color = colors.descriptionColor().value, iconContentColor: Color = AlertDialogDefaults.iconContentColor, tonalElevation: Dp = AlertDialogDefaults.TonalElevation, properties: DialogProperties = DialogProperties())<br>@Composable<br>fun [FioriAlertDialog](-fiori-alert-dialog.md)(modifier: Modifier = Modifier, title: String? = null, text: String? = null, confirmButtonText: String? = null, dismissButtonText: String? = null, onConfirmButtonClick: () -&gt; Unit = {}, onDismissButtonClick: () -&gt; Unit = {}, onDismissRequest: () -&gt; Unit = {}, colors: [FioriAlertDialogColors](-fiori-alert-dialog-colors/index.md) = FioriAlertDialogDefaults.colors(), textStyles: [FioriAlertDialogTextStyles](-fiori-alert-dialog-text-styles/index.md) = FioriAlertDialogDefaults.textStyles(), styles: [FioriAlertDialogStyles](-fiori-alert-dialog-styles/index.md) = FioriAlertDialogDefaults.styles(), icon: @Composable() -&gt; Unit? = null, shape: Shape = MaterialTheme.shapes.medium, containerColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorS1, titleContentColor: Color = colors.titleColor().value, textContentColor: Color = colors.descriptionColor().value, iconContentColor: Color = AlertDialogDefaults.iconContentColor, tonalElevation: Dp = AlertDialogDefaults.TonalElevation, properties: DialogProperties = DialogProperties(), onConfirmButtonEnabled: Boolean = true, onDismissButtonEnabled: Boolean = true)<br>Fiori Alert dialog. Alert dialogs interrupt users with urgent information, details, or actions. |
+
+## Properties
+
+| Name | Summary |
+|---|---|
+| [LocalFioriAlertDialogTestTagsManager](-local-fiori-alert-dialog-test-tags-manager.md) | [JVM]<br>val [LocalFioriAlertDialogTestTagsManager](-local-fiori-alert-dialog-test-tags-manager.md): ProvidableCompositionLocal&lt;[FioriAlertDialogTestTagsManager](-fiori-alert-dialog-test-tags-manager/index.md)&gt;<br>A composition local providing access to the [FioriAlertDialogTestTagsManager](-fiori-alert-dialog-test-tags-manager/index.md). |

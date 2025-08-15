@@ -1,0 +1,9 @@
+//[fiori-compose-ui](../../../index.md)/[com.sap.cloud.mobile.fiori.compose.datepicker.ui](../index.md)/[DatePickerDefaults](index.md)/[styles](styles.md)
+
+# styles
+
+[JVM]\
+
+@Composable
+
+fun [styles](styles.md)(formCellPaddingHorizontal: Dp = getHorizontalPaddingBasedOnWindowWidthSize(), formCellPaddingTop: Dp = 12.dp, formCellPaddingBottom: Dp = 14.dp, formCellTextIconPadding: Dp = 16.dp, formCellIconSize: Dp = 18.dp, surfacePaddingTop: Dp = 6.dp, surfacePaddingBottom: Dp = 18.dp, surfaceShadowElevation: Dp = 6.dp, cardWidth: Dp = 360.dp, cardWidthExpanded: Dp = 480.dp, cardInputWidth: Dp = 380.dp, cardRadius: Dp = 28.dp, cardPaddingTop: Dp = 16.dp, cardFullscreenPaddingTop: Dp = 8.dp, cardPaddingBottom: Dp = 12.dp, headerPaddingStart: Dp = 24.dp, headerFullscreenPaddingStart: Dp = 64.dp, headerPaddingEnd: Dp = 12.dp, headerSupportPadding: Dp = 28.dp, headerFullscreenSupportPadding: Dp = 0.dp, headerTextPaddingBottom: Dp = 12.dp, headerInputButtonPaddingBottom: Dp = 8.dp, headerFullscreenInputButtonPaddingBottom: Dp = 4.dp, headerClosePaddingStart: Dp = 4.dp, headerClosePaddingBottom: Dp = 8.dp, headerIconSize: Dp = 48.dp, inputHeight: Dp = 128.dp, inputPaddingHorizontal: Dp = 16.dp, buttonRowPaddingTop: Dp = 4.dp, buttonRowPaddingHorizontal: Dp = 12.dp, buttonRowButtonPadding: Dp = 8.dp, yearMenuPaddingStart: Dp = 12.dp, yearMenuPaddingEnd: Dp = 12.dp, yearMenuPaddingVertical: Dp = 8.dp, yearMenuIconPadding: Dp = (-4).dp, yearSelectionHeight: Dp = 296.dp, yearSelectionPaddingHorizontal: Dp = 48.dp, yearSelectionYearWidth: Dp = 64.dp, yearSelectionYearHeight: Dp = 52.dp, yearSelectionYearSelectedHeight: Dp = 32.dp, yearSelectionYearSelectedRadius: Dp = 36.dp, formCellLabelValuePadding: Dp = 2.dp, formCellValueHelperPadding: Dp = 4.dp, formCellErrorIconSize: Dp = 16.dp, formCellErrorPadding: Dp = 4.dp, formCellDateTimeIconPadding: Dp = 6.dp, formCellDividerHeight: Dp = 18.dp): [DatePickerStyles](../-date-picker-styles/index.md)
