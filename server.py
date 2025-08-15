@@ -36,7 +36,7 @@ logger = logging.getLogger("sap-fiori-mcp-server")
 server = Server("sap-fiori-mcp-server")
 
 # Base paths for documentation
-BASE_DIR = Path(__file__).parent.parent  # Go up one level from server directory
+BASE_DIR = Path(__file__).parent
 API_REF_DIR = BASE_DIR / "res" / "fiori-api-reference"
 FEATURE_GUIDES_DIR = BASE_DIR / "res" / "fiori-feature-guides" / "compose"
 
@@ -267,16 +267,16 @@ async def handle_list_tools() -> List[Tool]:
         ),
         Tool(
             name="get_api_ref",
-            description="Get the content of a specific API reference file",
+            description="Get the content of a specific API reference file by artifact name.",
             inputSchema={
                 "type": "object",
                 "properties": {
-                    "path": {
+                    "artifact": {
                         "type": "string",
-                        "description": "Relative path to the API reference file (must be under res/fiori-api-reference/)"
+                        "description": "The fully qualified Kotlin artifact name (e.g., 'com.sap.cloud.mobile.fiori.compose.appbar.model')."
                     }
                 },
-                "required": ["path"]
+                "required": ["artifact"]
             }
         ),
         Tool(
@@ -348,12 +348,16 @@ async def handle_call_tool(name: str, arguments: Dict[str, Any]) -> List[TextCon
             return [TextContent(type="text", text=str(files))]
         
         elif name == "get_api_ref":
-            path = arguments.get("path", "")
-            file_path = BASE_DIR / path
-            
+            artifact = arguments.get("artifact")
+            if not artifact:
+                raise ValueError("'artifact' must be provided for get_api_ref.")
+
+            file_path_str = f"res/fiori-api-reference/fiori-compose-ui/{artifact}/index.md"
+            file_path = BASE_DIR / file_path_str
+
             if not validate_path(file_path, API_REF_DIR):
-                raise ValueError(f"Invalid path: {path}. Must be under res/fiori-api-reference/")
-            
+                raise ValueError(f"Invalid path: {file_path_str}. Must be under res/fiori-api-reference/")
+
             content = read_file_content(file_path)
             return [TextContent(type="text", text=content)]
         
@@ -403,7 +407,7 @@ async def handle_call_tool(name: str, arguments: Dict[str, Any]) -> List[TextCon
 async def main():
     """Main entry point for the server."""
     logger.info("[Setup] Starting SAP Fiori MCP Server...")
-    
+
     # Verify base directories exist
     if not API_REF_DIR.exists():
         logger.warning(f"[Setup] API reference directory not found: {API_REF_DIR}")

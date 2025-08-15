@@ -92,6 +92,44 @@ async def test_get_feature_guide():
         print(f"Failed to read {test_file}: {e}")
         return False
 
+async def test_get_api_ref_by_artifact():
+    """Test getting an API reference by artifact name."""
+    print("\nTesting get_api_ref_by_artifact...")
+
+    # Test with a valid artifact
+    artifact_name = "com.sap.cloud.mobile.fiori.compose.appbar.model"
+    print(f"Testing with valid artifact: {artifact_name}")
+    try:
+        file_path_str = f"res/fiori-api-reference/fiori-compose-ui/{artifact_name}/index.md"
+        file_path = BASE_DIR / file_path_str
+        content = read_file_content(file_path)
+
+        if content and "Error" not in content:
+            print(f"Successfully retrieved content for {artifact_name} ({len(content)} chars).")
+        else:
+            print(f"Failed to get content for {artifact_name}: {content}")
+            return False
+    except Exception as e:
+        print(f"Test failed for valid artifact with exception: {e}")
+        return False
+
+    # Test with an invalid artifact
+    invalid_artifact_name = "com.does.not.exist"
+    print(f"Testing with invalid artifact: {invalid_artifact_name}")
+    try:
+        file_path_str = f"res/fiori-api-reference/fiori-compose-ui/{invalid_artifact_name}/index.md"
+        file_path = BASE_DIR / file_path_str
+        read_file_content(file_path)
+        # If this doesn't fail, the test should fail
+        print("Test failed: Expected an error for invalid artifact, but none was raised.")
+        return False
+    except FileNotFoundError:
+        print("Correctly handled invalid artifact (FileNotFoundError).")
+        return True
+    except Exception as e:
+        print(f"Test failed for invalid artifact with an unexpected exception: {e}")
+        return False
+
 async def test_search_docs():
     """Test searching across documentation files."""
     print("\nTesting search_docs...")
@@ -120,6 +158,7 @@ async def main():
         test_list_api_refs,
         test_list_feature_guides,
         test_get_api_ref,
+        test_get_api_ref_by_artifact,
         test_get_feature_guide,
         test_search_docs
     ]
