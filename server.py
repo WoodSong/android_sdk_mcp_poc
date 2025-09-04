@@ -28,6 +28,9 @@ from mcp.types import (
     LoggingLevel
 )
 
+# Import dokka_locate functions
+from dokka_locate import build_mapping, load_mapping, should_rebuild_mapping
+
 # Configure logging
 logging.basicConfig(level=logging.INFO)
 logger = logging.getLogger("sap-fiori-mcp-server")
@@ -39,10 +42,54 @@ server = Server("sap-fiori-mcp-server")
 BASE_DIR = Path(__file__).parent.parent  # Go up one level from server directory
 API_REF_DIR = BASE_DIR / "res" / "fiori-api-reference"
 FEATURE_GUIDES_DIR = BASE_DIR / "res" / "fiori-feature-guides" / "compose"
+PROJECT_SETUP_MD = BASE_DIR / "res" / "fiori-project-setup" / "Setting_Up_Android_Project_Using_SAP_fiori.md"
+
+# FQN mapping constants
+PACKAGE_LIST = API_REF_DIR / "fiori-compose-ui" / "package-list"
+FQN_MAP_PATH = BASE_DIR / "fqn_mapping.json"
+
 
 # Constants
 MAX_FILE_SIZE = 200 * 1024  # 200KB limit
 MAX_SEARCH_RESULTS = 2000
+
+# FQN mapping cache
+FQN_MAP: Optional[Dict[str, str]] = None
+
+
+def ensure_fqn_mapping() -> Dict[str, str]:
+    """Ensure FQN mapping is loaded, rebuilding if necessary."""
+    global FQN_MAP
+    
+    if FQN_MAP is not None:
+        return FQN_MAP
+    
+    logger.info("[Setup] Loading FQN mapping...")
+    
+    try:
+        # Check if we need to rebuild the mapping
+        if should_rebuild_mapping(str(PACKAGE_LIST), str(FQN_MAP_PATH)):
+            logger.info("[Setup] FQN mapping is outdated or missing, rebuilding...")
+            entries_count = build_mapping(str(PACKAGE_LIST), str(FQN_MAP_PATH))
+            if entries_count == 0:
+                logger.error("[Error] Failed to build FQN mapping")
+                FQN_MAP = {}
+                return FQN_MAP
+        
+        # Load the mapping
+        FQN_MAP = load_mapping(str(FQN_MAP_PATH))
+        if FQN_MAP is None:
+            logger.error("[Error] Failed to load FQN mapping")
+            FQN_MAP = {}
+        else:
+            logger.info(f"[Setup] FQN mapping loaded with {len(FQN_MAP)} entries")
+        
+        return FQN_MAP
+    
+    except Exception as e:
+        logger.error(f"[Error] Failed to ensure FQN mapping: {e}")
+        FQN_MAP = {}
+        return FQN_MAP
 
 
 def validate_path(file_path: Path, base_dir: Path) -> bool:
@@ -169,28 +216,28 @@ def search_in_files(base_dirs: List[Path], pattern: str, max_results: int = MAX_
 def search_best_feature_guides(keyword: str, limit: int = 2) -> List[Dict[str, Any]]:
     """Search for the most relevant feature guide files based on keyword scoring."""
     logger.info(f"[API] Searching for best feature guides with keyword: '{keyword}', limit: {limit}")
-    
+
     if not FEATURE_GUIDES_DIR.exists():
         logger.error(f"[Error] Feature guides directory does not exist: {FEATURE_GUIDES_DIR}")
         return []
-    
+
     scored_files = []
     keyword_lower = keyword.lower()
-    
+
     try:
         for md_file in FEATURE_GUIDES_DIR.rglob("*.md"):
             if not md_file.is_file():
                 continue
-            
+
             score = 0
             relative_path = str(md_file.relative_to(BASE_DIR))
-            
+
             # Score based on filename (5 points if keyword appears in filename)
             filename = md_file.stem.lower()
             if keyword_lower in filename:
                 score += 5
                 logger.info(f"[API] Filename match for '{relative_path}': +5 points")
-            
+
             # Score based on content occurrences
             try:
                 with open(md_file, 'r', encoding='utf-8') as f:
@@ -198,14 +245,14 @@ def search_best_feature_guides(keyword: str, limit: int = 2) -> List[Dict[str, A
                 content_lower = content.lower()
                 content_matches = content_lower.count(keyword_lower)
                 score += content_matches
-                
+
                 if content_matches > 0:
                     logger.info(f"[API] Content matches for '{relative_path}': +{content_matches} points")
-                
+
             except Exception as e:
                 logger.error(f"[Error] Failed to read file {md_file} for scoring: {e}")
                 continue
-            
+
             # Only include files with score > 0
             if score > 0:
                 scored_files.append({
@@ -214,14 +261,14 @@ def search_best_feature_guides(keyword: str, limit: int = 2) -> List[Dict[str, A
                     "score": score,
                     "path_length": len(relative_path)
                 })
-        
+
         # Sort by score (desc), then by path length (asc), then alphabetically
         scored_files.sort(key=lambda x: (-x["score"], x["path_length"], x["relative_path"]))
-        
+
         # Take top 'limit' files
         top_files = scored_files[:limit]
         logger.info(f"[API] Selected {len(top_files)} files from {len(scored_files)} candidates")
-        
+
         # Build result with full content
         results = []
         for file_info in top_files:
@@ -238,11 +285,96 @@ def search_best_feature_guides(keyword: str, limit: int = 2) -> List[Dict[str, A
             except Exception as e:
                 logger.error(f"[Error] Failed to read content for {file_info['relative_path']}: {e}")
                 continue
-        
+
         return results
-        
+
     except Exception as e:
         logger.error(f"[Error] Failed to search feature guides: {e}")
+        return []
+
+
+def search_best_api_refs(keyword: str, limit: int = 5) -> List[Dict[str, Any]]:
+    """Search for the most relevant API reference files based on keyword scoring.
+
+    Scoring:
+    - Filename match: 10 points (higher weight)
+    - Content occurrences: 1 point each occurrence of keyword
+    """
+    logger.info(f"[API] Searching for best API references with keyword: '{keyword}', limit: {limit}")
+
+    if not API_REF_DIR.exists():
+        logger.error(f"[Error] API reference directory does not exist: {API_REF_DIR}")
+        return []
+
+    scored_files = []
+    keyword_lower = keyword.lower()
+
+    try:
+        for md_file in API_REF_DIR.rglob("*.md"):
+            if not md_file.is_file():
+                continue
+
+            score = 0
+            relative_path = str(md_file.relative_to(BASE_DIR))
+
+            # Score based on filename (10 points if keyword appears in filename - higher weight)
+            filename = md_file.stem.lower()
+            if keyword_lower in filename:
+                score += 10
+                logger.info(f"[API] Filename match for '{relative_path}': +10 points")
+
+            # Score based on content occurrences (1 point per occurrence)
+            try:
+                with open(md_file, 'r', encoding='utf-8') as f:
+                    content = f.read()
+                content_lower = content.lower()
+                content_matches = content_lower.count(keyword_lower)
+                score += content_matches
+
+                if content_matches > 0:
+                    logger.info(f"[API] Content matches for '{relative_path}': +{content_matches} points")
+
+            except Exception as e:
+                logger.error(f"[Error] Failed to read file {md_file} for scoring: {e}")
+                continue
+
+            # Only include files with score > 0
+            if score > 0:
+                scored_files.append({
+                    "path": md_file,
+                    "relative_path": relative_path,
+                    "score": score,
+                    "path_length": len(relative_path)
+                })
+
+        # Sort by score (desc), then by path length (asc), then alphabetically
+        scored_files.sort(key=lambda x: (-x["score"], x["path_length"], x["relative_path"]))
+
+        # Take top 'limit' files
+        top_files = scored_files[:limit]
+        logger.info(f"[API] Selected {len(top_files)} files from {len(scored_files)} candidates")
+
+        # Build result with full content
+        results = []
+        for file_info in top_files:
+            try:
+                content = read_file_content(file_info["path"])
+                results.append({
+                    "resource": {
+                        "uri": file_info["relative_path"],
+                        "score": file_info["score"],
+                        "text": content
+                    }
+                })
+                logger.info(f"[API] Added result: {file_info['relative_path']} (score: {file_info['score']})")
+            except Exception as e:
+                logger.error(f"[Error] Failed to read content for {file_info['relative_path']}: {e}")
+                continue
+
+        return results
+
+    except Exception as e:
+        logger.error(f"[Error] Failed to search API references: {e}")
         return []
 
 
@@ -254,53 +386,69 @@ async def handle_list_tools() -> List[Tool]:
     return [
         Tool(
             name="list_api_refs",
-            description="List all API reference markdown files in res/fiori-api-reference/",
-            inputSchema={
-                "type": "object",
-                "properties": {
-                    "filter": {
-                        "type": "string",
-                        "description": "Optional regex pattern to filter file paths"
-                    }
-                }
-            }
-        ),
-        Tool(
-            name="get_api_ref",
-            description="Get the content of a specific API reference file",
-            inputSchema={
-                "type": "object",
-                "properties": {
-                    "path": {
-                        "type": "string",
-                        "description": "Relative path to the API reference file (must be under res/fiori-api-reference/)"
-                    }
-                },
-                "required": ["path"]
-            }
-        ),
-        Tool(
-            name="list_feature_guides",
-            description="List all feature guide markdown files in res/fiori-feature-guides/compose/",
-            inputSchema={
-                "type": "object",
-                "properties": {
-                    "filter": {
-                        "type": "string",
-                        "description": "Optional regex pattern to filter file paths"
-                    }
-                }
-            }
-        ),
-        Tool(
-            name="get_feature_guide",
-            description="Search for and return the top 2 most relevant feature guide files based on keyword matching",
+            description="Search the most matched SAP Android Fiori Compose-based component API reference documents based on keyword and return the top results with scores",
             inputSchema={
                 "type": "object",
                 "properties": {
                     "keyword": {
                         "type": "string",
-                        "description": "Keyword or phrase to search for in feature guide filenames and content"
+                        "description": "Keyword or phrase to search for in API reference documents"
+                    },
+                    "limit": {
+                        "type": "integer",
+                        "description": "Maximum number of results to return (default: 3, max: 10)",
+                        "default": 3,
+                        "minimum": 1,
+                        "maximum": 10
+                    }
+                },
+                "required": ["keyword"]
+            }
+        ),
+        Tool(
+            name="get_build_setup",
+            description="This tool MUST be called to setup Android project using SAP Fiori compose-based components.",
+            inputSchema={
+                "type": "object",
+                "properties": {}
+            }
+        ),
+        Tool(
+            name="get_api_ref",
+            description="Search the SAP Android Fiori Compose-based component API reference by fully qualified name",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "fqn": {
+                        "type": "string",
+                        "description": "Fully-qualified class/function name (e.g., com.sap.cloud.mobile.fiori.compose.appbar.ui.FioriScaffold)"
+                    }
+                },
+                "required": ["fqn"]
+            }
+        ),
+        # Tool(
+        #     name="list_feature_guides",
+        #     description="List all feature guide markdown files in res/fiori-feature-guides/compose/",
+        #     inputSchema={
+        #         "type": "object",
+        #         "properties": {
+        #             "filter": {
+        #                 "type": "string",
+        #                 "description": "Optional regex pattern to filter file paths"
+        #             }
+        #         }
+        #     }
+        # ),
+        Tool(
+            name="get_feature_guide",
+            description="Search for SAP Android Fiori Compose-Based Component guides based on keyword",
+            inputSchema={
+                "type": "object",
+                "properties": {
+                    "keyword": {
+                        "type": "string",
+                        "description": "Keyword or phrase to search for in feature guides"
                     },
                     "limit": {
                         "type": "integer",
@@ -312,27 +460,28 @@ async def handle_list_tools() -> List[Tool]:
                 },
                 "required": ["keyword"]
             }
-        ),
-        Tool(
-            name="search_docs",
-            description="Search for a pattern across all documentation files",
-            inputSchema={
-                "type": "object",
-                "properties": {
-                    "pattern": {
-                        "type": "string",
-                        "description": "Regex pattern to search for"
-                    },
-                    "scope": {
-                        "type": "string",
-                        "enum": ["api", "feature", "all"],
-                        "description": "Scope of search: 'api' for API references, 'feature' for feature guides, 'all' for both",
-                        "default": "all"
-                    }
-                },
-                "required": ["pattern"]
-            }
         )
+        # ,
+        # Tool(
+        #     name="search_docs",
+        #     description="Search for a pattern across all documentation files",
+        #     inputSchema={
+        #         "type": "object",
+        #         "properties": {
+        #             "pattern": {
+        #                 "type": "string",
+        #                 "description": "Regex pattern to search for"
+        #             },
+        #             "scope": {
+        #                 "type": "string",
+        #                 "enum": ["api", "feature", "all"],
+        #                 "description": "Scope of search: 'api' for API references, 'feature' for feature guides, 'all' for both",
+        #                 "default": "all"
+        #             }
+        #         },
+        #         "required": ["pattern"]
+        #     }
+        # )
     ]
 
 
@@ -343,16 +492,44 @@ async def handle_call_tool(name: str, arguments: Dict[str, Any]) -> List[TextCon
     
     try:
         if name == "list_api_refs":
-            filter_pattern = arguments.get("filter")
-            files = find_markdown_files(API_REF_DIR, filter_pattern)
-            return [TextContent(type="text", text=str(files))]
+            keyword = arguments.get("keyword", "")
+            limit = arguments.get("limit", 3)
+
+            if not keyword:
+                raise ValueError("Keyword is required for API reference search")
+
+            # Validate limit
+            if limit < 1 or limit > 10:
+                raise ValueError("Limit must be between 1 and 10")
+
+            results = search_best_api_refs(keyword, limit)
+            return [TextContent(type="text", text=json.dumps(results, indent=2))]
         
+        elif name == "get_build_setup":
+            # return content of file '../res/fiori-project-setup/Setting_Up_Android_Project_Using_SAP_fiori.md' 
+            return [TextContent(type="text", text=read_file_content(PROJECT_SETUP_MD))]
+            # return [TextContent(type="text", text=f"Error: {str(e)}")]
+
         elif name == "get_api_ref":
-            path = arguments.get("path", "")
-            file_path = BASE_DIR / path
+            fqn = arguments.get("fqn", "")
             
+            if not fqn:
+                raise ValueError("FQN is required for API reference lookup")
+            
+            # Ensure FQN mapping is loaded
+            fqn_mapping = ensure_fqn_mapping()
+            
+            # Look up the relative path for this FQN
+            relative_path = fqn_mapping.get(fqn)
+            if not relative_path:
+                raise ValueError(f"FQN not found: {fqn}. Available FQNs can be found using list_api_refs or search_docs.")
+            
+            # Construct full file path - the relative_path from mapping is relative to API_REF_DIR
+            file_path = API_REF_DIR / relative_path
+            
+            # Validate path is still under API_REF_DIR
             if not validate_path(file_path, API_REF_DIR):
-                raise ValueError(f"Invalid path: {path}. Must be under res/fiori-api-reference/")
+                raise ValueError(f"Invalid resolved path: {relative_path}. Must be under res/fiori-api-reference/")
             
             content = read_file_content(file_path)
             return [TextContent(type="text", text=content)]

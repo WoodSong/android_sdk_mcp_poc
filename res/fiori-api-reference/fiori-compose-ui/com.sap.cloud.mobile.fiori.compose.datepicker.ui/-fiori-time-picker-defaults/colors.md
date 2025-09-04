@@ -1,9 +1,0 @@
-//[fiori-compose-ui](../../../index.md)/[com.sap.cloud.mobile.fiori.compose.datepicker.ui](../index.md)/[FioriTimePickerDefaults](index.md)/[colors](colors.md)
-
-# colors
-
-[JVM]\
-
-@Composable
-
-fun [colors](colors.md)(backgroundColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorSurfaceContainerLow, headerSupportTextColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorT3, headerIconColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorT3, clockDialColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorSurfaceContainerHigh, clockDialSelectedContentColor: Color = MaterialTheme.colorScheme.onPrimaryContainer, clockDialUnselectedContentColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorT1, selectorColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorS2, containerColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorSurfaceContainerLow, periodSelectorBorderColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorBorderSwitch, periodSelectorSelectedContainerColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorS5, periodSelectorUnselectedContainerColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorSurfaceContainerLow, periodSelectorSelectedContentColor: Color = MaterialTheme.colorScheme.onTertiaryContainer, periodSelectorUnselectedContentColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorT3, timeSelectorSelectedContainerColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorS5, timeSelectorUnselectedContainerColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorSurfaceContainerHigh, timeSelectorSelectedContentColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorT7, timeSelectorUnselectedContentColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorT1): [TimePickerColors](../-time-picker-colors/index.md)

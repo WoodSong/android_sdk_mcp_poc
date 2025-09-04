@@ -1,9 +1,0 @@
-//[fiori-compose-ui](../../../index.md)/[com.sap.cloud.mobile.fiori.compose.signaturecapture](../index.md)/[SignatureCaptureDefaults](index.md)/[colors](colors.md)
-
-# colors
-
-[JVM]\
-
-@Composable
-
-fun [colors](colors.md)(containerColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorS1, scrimColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorS1, xMarkColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorT3, underlineColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorT3, penColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorT2, penColorDark: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorT2, watermarkTextColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorT2, sectionHeaderTextColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorT2, formCellKeyTextColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorT2, formCellHelperTextColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorT3, formCellValueTextColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorT1, errorFormCellKeyTextColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorSemanticNegative, errorFormCellHelperTextColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorSemanticNegative, errorXMarkColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorSemanticNegative, errorUnderlineColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorSemanticNegative, helperIconColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorT2, errorHelperIconColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorSemanticNegative, requiredIndicatorColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorT2, errorRequiredIndicatorColor: Color = MaterialTheme.fioriHorizonAttributes.SapFioriColorSemanticNegative): [SignatureCaptureColors](../-signature-capture-colors/index.md)

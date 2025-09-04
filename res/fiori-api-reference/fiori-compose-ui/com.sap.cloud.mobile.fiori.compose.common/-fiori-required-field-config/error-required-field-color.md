@@ -1,8 +1,0 @@
-//[fiori-compose-ui](../../../index.md)/[com.sap.cloud.mobile.fiori.compose.common](../index.md)/[FioriRequiredFieldConfig](index.md)/[errorRequiredFieldColor](error-required-field-color.md)
-
-# errorRequiredFieldColor
-
-[JVM]\
-abstract var [errorRequiredFieldColor](error-required-field-color.md): @Composable() -&gt; Color
-
-The color of required field when the state is error.

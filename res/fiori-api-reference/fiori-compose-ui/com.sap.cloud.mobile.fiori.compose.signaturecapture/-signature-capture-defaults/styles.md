@@ -1,9 +1,0 @@
-//[fiori-compose-ui](../../../index.md)/[com.sap.cloud.mobile.fiori.compose.signaturecapture](../index.md)/[SignatureCaptureDefaults](index.md)/[styles](styles.md)
-
-# styles
-
-[JVM]\
-
-@Composable
-
-fun [styles](styles.md)(signingAreaPadding: Dp = 16.dp, penMinWidth: Dp = 3.dp, penMaxWidth: Dp = 7.dp, velocityFilterWeight: Float = 0.9f, minimumHeight: Dp = 245.dp, minimumWidth: Dp = 192.dp, inlineSigningAreaHeightNarrow: Dp = minimumHeight, inlineSigningAreaHeightWide: Dp = 400.dp, scrimAlpha: Float = 0.16f, sectionHeaderHeight: Dp = 48.dp, sectionHeaderStartPadding: Dp = 16.dp, sectionHeaderStartPaddingMedium: Dp = 24.dp, sectionHeaderEndPadding: Dp = 8.dp, sectionHeaderEndPaddingMedium: Dp = 16.dp, sectionHeaderVerticalPadding: Dp = 16.dp, xMarkAndUnderlineHorizontalPaddingPortraitSmall: Dp = 4.dp, xMarkAndUnderlineHorizontalPaddingPortraitMedium: Dp = 16.dp, xMarkAndUnderlineHorizontalPaddingLandscapeSmall: Dp = 16.dp, xMarkAndUnderlineHorizontalPaddingLandscapeMedium: Dp = 16.dp, paddingBetweenXMarkAndUnderline: Dp = 8.dp, underlineHeight: Dp = 2.dp, underlineBottomPadding: Dp = 65.dp, dateTextBottomPadding: Dp = 33.dp, watermarkPadding: Dp = 16.dp, topActionPaddingEnd: Dp = 8.dp, dialogWidthFractionCompact: Float = 1.0f, dialogWidthFractionMedium: Float = 0.8f, dialogWidthFractionExpanded: Float = 0.65f, dialogHeightFractionCompact: Float = 1.0f, dialogHeightFractionMedium: Float = 1.0f, dialogHeightFractionExpanded: Float = 0.65f, dialogShapeSmall: Shape = MaterialTheme.shapes.small, dialogShapeMedium: Shape = MaterialTheme.shapes.medium, dialogShapeLarge: Shape = MaterialTheme.shapes.large, topAppBarStartPadding: Dp = 0.dp, topAppBarEndPadding: Dp = 12.dp, topAppBarStartPaddingMedium: Dp = 8.dp, topAppBarEndPaddingMedium: Dp = 20.dp, topAppBarStartPaddingExpanded: Dp = 8.dp, topAppBarEndPaddingExpanded: Dp = 20.dp): [SignatureCaptureStyles](../-signature-capture-styles/index.md)
